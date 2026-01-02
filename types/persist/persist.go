@@ -33,6 +33,13 @@ type Persist struct {
 	// prevent bootstrapping TKA onto a key authority which was forcibly
 	// disabled.
 	DisallowedTKAStateIDs []string `json:",omitempty"`
+
+	// CustomMullvadKey is a dedicated WireGuard key pair for personal Mullvad account.
+	// Separate from PrivateNodeKey to prevent correlation with Tailscale identity.
+	CustomMullvadKey key.NodePrivate `json:",omitempty"`
+
+	// CustomMullvadDeviceID is the device ID registered with Mullvad for the CustomMullvadKey.
+	CustomMullvadDeviceID string `json:",omitempty"`
 }
 
 // PublicNodeKey returns the public key for the node key.
@@ -99,7 +106,9 @@ func (p *Persist) Equals(p2 *Persist) bool {
 		p.NetworkLockKey.Equal(p2.NetworkLockKey) &&
 		p.NodeID == p2.NodeID &&
 		pub.Equal(p2Pub) &&
-		reflect.DeepEqual(nilIfEmpty(p.DisallowedTKAStateIDs), nilIfEmpty(p2.DisallowedTKAStateIDs))
+		reflect.DeepEqual(nilIfEmpty(p.DisallowedTKAStateIDs), nilIfEmpty(p2.DisallowedTKAStateIDs)) &&
+		p.CustomMullvadKey.Equal(p2.CustomMullvadKey) &&
+		p.CustomMullvadDeviceID == p2.CustomMullvadDeviceID
 }
 
 func (p *Persist) Pretty() string {

@@ -2732,6 +2732,11 @@ const (
 	//
 	// The value of the key in [NodeCapMap] is a JSON boolean.
 	NodeAttrDefaultAutoUpdate NodeCapability = "default-auto-update"
+
+	// NodeAttrCustomMullvad is applied to nodes that are user-provided
+	// Mullvad servers (via "Bring Your Own Mullvad Account" feature).
+	// This distinguishes them from Tailscale-managed Mullvad nodes.
+	NodeAttrCustomMullvad NodeCapability = "custom-mullvad"
 )
 
 // SetDNSRequest is a request to add a DNS record.

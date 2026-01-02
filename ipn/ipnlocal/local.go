@@ -347,6 +347,10 @@ type LocalBackend struct {
 	// avoid unnecessary churn between multiple equally-good options.
 	lastSuggestedExitNode tailcfg.StableNodeID
 
+	// customMullvadState holds state for the "Bring Your Own Mullvad Account" feature.
+	// Protected by mu.
+	customMullvadState *customMullvadState
+
 	// allowedSuggestedExitNodes is a set of exit nodes permitted by the most recent
 	// [pkey.AllowedSuggestedExitNodes] value. The allowedSuggestedExitNodesMu
 	// mutex guards access to this set.

@@ -36,4 +36,6 @@ var _PersistCloneNeedsRegeneration = Persist(struct {
 	NodeID                tailcfg.StableNodeID
 	AttestationKey        key.HardwareAttestationKey
 	DisallowedTKAStateIDs []string
+	CustomMullvadKey      key.NodePrivate
+	CustomMullvadDeviceID string
 }{})

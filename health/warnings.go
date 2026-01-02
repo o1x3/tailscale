@@ -298,3 +298,39 @@ var warmingUpWarnable = condRegister(func() *Warnable {
 		Text:     StaticMessage("Tailscale is starting. Please wait."),
 	}
 })
+
+// CustomMullvadExpiringWarnable warns that the personal Mullvad account is expiring soon.
+var CustomMullvadExpiringWarnable = condRegister(func() *Warnable {
+	return &Warnable{
+		Code:     tsconst.HealthWarnableCustomMullvadExpiring,
+		Title:    "Mullvad account expiring",
+		Severity: SeverityMedium,
+		Text: func(args Args) string {
+			return fmt.Sprintf("Your personal Mullvad account will expire in %s days. Renew your subscription to continue using Mullvad exit nodes.", args[ArgDaysRemaining])
+		},
+	}
+})
+
+// CustomMullvadExpiredWarnable warns that the personal Mullvad account has expired.
+var CustomMullvadExpiredWarnable = condRegister(func() *Warnable {
+	return &Warnable{
+		Code:     tsconst.HealthWarnableCustomMullvadExpired,
+		Title:    "Mullvad account expired",
+		Severity: SeverityHigh,
+		Text: func(args Args) string {
+			return fmt.Sprintf("Your personal Mullvad account expired on %s. Renew your subscription to continue using Mullvad exit nodes.", args[ArgExpiryDate])
+		},
+	}
+})
+
+// CustomMullvadAuthFailedWarnable warns about Mullvad API authentication failure.
+var CustomMullvadAuthFailedWarnable = condRegister(func() *Warnable {
+	return &Warnable{
+		Code:     tsconst.HealthWarnableCustomMullvadAuthFailed,
+		Title:    "Mullvad authentication failed",
+		Severity: SeverityMedium,
+		Text: func(args Args) string {
+			return fmt.Sprintf("Failed to authenticate with Mullvad: %s. Check your account number.", args[ArgError])
+		},
+	}
+})

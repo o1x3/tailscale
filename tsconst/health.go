@@ -23,4 +23,9 @@ const (
 	HealthWarnableTestWarnable              = "test-warnable"
 	HealthWarnableApplyDiskConfig           = "apply-disk-config"
 	HealthWarnableWarmingUp                 = "warming-up"
+
+	// Custom Mullvad account health warnings
+	HealthWarnableCustomMullvadExpiring   = "custom-mullvad-expiring"
+	HealthWarnableCustomMullvadExpired    = "custom-mullvad-expired"
+	HealthWarnableCustomMullvadAuthFailed = "custom-mullvad-auth-failed"
 )

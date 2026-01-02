@@ -103,6 +103,13 @@ func (v PersistView) DisallowedTKAStateIDs() views.Slice[string] {
 	return views.SliceOf(v.ж.DisallowedTKAStateIDs)
 }
 
+// CustomMullvadKey is a dedicated WireGuard key pair for personal Mullvad account.
+// Separate from PrivateNodeKey to prevent correlation with Tailscale identity.
+func (v PersistView) CustomMullvadKey() key.NodePrivate { return v.ж.CustomMullvadKey }
+
+// CustomMullvadDeviceID is the device ID registered with Mullvad for the CustomMullvadKey.
+func (v PersistView) CustomMullvadDeviceID() string { return v.ж.CustomMullvadDeviceID }
+
 // A compilation failure here means this code must be regenerated, with the command at the top of this file.
 var _PersistViewNeedsRegeneration = Persist(struct {
 	_                     structs.Incomparable
@@ -113,4 +120,6 @@ var _PersistViewNeedsRegeneration = Persist(struct {
 	NodeID                tailcfg.StableNodeID
 	AttestationKey        key.HardwareAttestationKey
 	DisallowedTKAStateIDs []string
+	CustomMullvadKey      key.NodePrivate
+	CustomMullvadDeviceID string
 }{})

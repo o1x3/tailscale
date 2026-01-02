@@ -891,6 +891,7 @@ func init() {
 	addPrefFlagMapping("relay-server-port", "RelayServerPort")
 	addPrefFlagMapping("sync", "Sync")
 	addPrefFlagMapping("relay-server-static-endpoints", "RelayServerStaticEndpoints")
+	addPrefFlagMapping("mullvad-account", "CustomMullvadAccount")
 }
 
 func addPrefFlagMapping(flagName string, prefNames ...string) {

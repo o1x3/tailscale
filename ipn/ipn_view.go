@@ -453,6 +453,11 @@ func (v PrefsView) RelayServerStaticEndpoints() views.Slice[netip.AddrPort] {
 	return views.SliceOf(v.ж.RelayServerStaticEndpoints)
 }
 
+// CustomMullvadAccount is the user's personal Mullvad account number (16 digits).
+// When set, Tailscale will register a WireGuard key with this account and
+// make Mullvad servers available as exit nodes.
+func (v PrefsView) CustomMullvadAccount() string { return v.ж.CustomMullvadAccount }
+
 // AllowSingleHosts was a legacy field that was always true
 // for the past 4.5 years. It controlled whether Tailscale
 // peers got /32 or /128 routes for each other.
@@ -506,6 +511,7 @@ var _PrefsViewNeedsRegeneration = Prefs(struct {
 	DriveShares                []*drive.Share
 	RelayServerPort            *uint16
 	RelayServerStaticEndpoints []netip.AddrPort
+	CustomMullvadAccount       string
 	AllowSingleHosts           marshalAsTrueInJSON
 	Persist                    *persist.Persist
 }{})

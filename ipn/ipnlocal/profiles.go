@@ -81,6 +81,11 @@ func (pm *profileManager) WriteState(id ipn.StateKey, val []byte) error {
 	return ipn.WriteState(pm.store, id, val)
 }
 
+// ReadState reads state from the underlying store.
+func (pm *profileManager) ReadState(id ipn.StateKey) ([]byte, error) {
+	return pm.store.ReadState(id)
+}
+
 // CurrentUserID returns the current user ID. It is only non-empty on
 // Windows where we have a multi-user system.
 func (pm *profileManager) CurrentUserID() ipn.WindowsUserID {

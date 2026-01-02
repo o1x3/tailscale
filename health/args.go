@@ -36,4 +36,10 @@ const (
 	// ArgServerName provides a Warnable with comma delimited list of the hostname of the servers involved in the unhealthy state.
 	// If no nameservers were available to query, this will be an empty string.
 	ArgDNSServers Arg = "dns-servers"
+
+	// ArgDaysRemaining provides a Warnable with the number of days until an event (e.g., expiry).
+	ArgDaysRemaining Arg = "days-remaining"
+
+	// ArgExpiryDate provides a Warnable with an expiry date string.
+	ArgExpiryDate Arg = "expiry-date"
 )
